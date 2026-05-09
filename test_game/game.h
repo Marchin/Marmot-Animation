@@ -3,7 +3,7 @@
 
 struct Game {
     Camera camera;
-    Transform empty;
+    Transform scene;
     Shader modelShader;
     ModelStructure modelStructure;
     f32 camX, camY;

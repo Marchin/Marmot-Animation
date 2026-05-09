@@ -147,10 +147,10 @@ seekString(const char* string, char* buffer) {
             ++buffer;
             if (counter == strLength) {
                 buffer -= strLength;
+                pResult = buffer;
                 break;
             }
         }
-        pResult = buffer;
     }
     return pResult;
 }

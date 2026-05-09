@@ -3,11 +3,13 @@ internal void
 initGame(Game* pGame, Renderer* pRenderer, Time* pTime) {
     fillColor(.2f, .2f, .2f);
     
-    initTransform(&pGame->empty);
+    initTransform(&pGame->scene);
     
-    parseCollada(&pGame->modelStructure, "..//resources//bsp.dae");
+    // parseCollada(&pGame->modelStructure, "..//resources//bsp.dae");
+    parseCollada(&pGame->modelStructure, "erika_archer_bow_arrow.dae");
+    // parseCollada(&pGame->modelStructure, "quadbike.dae");
     
-    addChild(&pGame->modelStructure.transform, &pGame->empty);
+    addChild(&pGame->modelStructure.transform, &pGame->scene);
 }
 
 internal void
@@ -44,8 +46,9 @@ updateGame(Game* pGame, Renderer* pRenderer, Time* pTime) {
     }
     
     const hmm_mat4 diag = HMM_Mat4d(1.f);
-    transformUpdate(&pGame->empty, pTime->deltaTime, diag);
-    transformDraw(&pGame->empty, pRenderer, diag);
+    transformUpdate(&pGame->scene, pTime->deltaTime, diag);
+    transformDraw(&pGame->scene, pRenderer, diag);
+    Transform* ptr = pGame->scene.pChildren[0]->pChildren[1];
     
     f64 x, y;
     getMousePos(pRenderer->pWindow, &x, &y);

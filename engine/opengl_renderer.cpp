@@ -3,22 +3,6 @@ getTime() {
     return (f32)glfwGetTime();
 }
 
-internal inline void 
-glClearError() {
-    while (glGetError() != GL_NO_ERROR);
-}
-
-internal inline bool
-glLogCall(const char* pFunction, const char* pFile, s32 line) {
-    while (GLenum error = glGetError()) {
-        printf("[OpenGL Error] (%d): %s %s: %d\n", error, pFunction, pFile, line);
-        
-        return false;
-    }
-    
-    return true;
-}
-
 internal void 
 checkShaderCompileErrors(u32 shader, const char* pType) {
 	s32 success;
@@ -618,7 +602,7 @@ startRenderer(Renderer* pRenderer, Window* pWindow, Camera* pCamera) {
     //glCullFace(GL_BACK);
     //glDepthFunc(GL_EQUAL);
     glCall(glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA));
-    //glCall(glPolygonMode(GL_FRONT_AND_BACK, GL_LINE));
+    // glCall(glPolygonMode(GL_FRONT_AND_BACK, GL_LINE));
     
     return true;
 }

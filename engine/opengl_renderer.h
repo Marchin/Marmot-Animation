@@ -15,6 +15,22 @@ assert(glLogCall(#x, __FILE__, __LINE__));
                  global const char* gpNormal = "texture_normal";
                  global const char* gpReflection = "texture_reflection";
                  
+                 internal inline void 
+                 glClearError() {
+                     while (glGetError() != GL_NO_ERROR);
+                 }
+                 
+                 internal inline bool
+                 glLogCall(const char* pFunction, const char* pFile, s32 line) {
+                     while (GLenum error = glGetError()) {
+                         printf("[OpenGL Error] (%d): %s %s: %d\n", error, pFunction, pFile, line);
+                         
+                         return false;
+                     }
+                     
+                     return true;
+                 }
+                 
                  struct Shader;
                  struct ENGINE_API Shader {
                      meow_hash* pHashLocationCache;

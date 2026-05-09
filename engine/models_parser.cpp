@@ -85,11 +85,10 @@ parseModel(ModelData* pModelData, char* path) {
 }
 
 void
-initParsedModel(ModelData* pModelData) {
+initParsedModel(ModelData* pModelData, Shader* pShader) {
     pModelData->component.id = MODEL_DATA;
     
-    initShader(&pModelData->shader, "Texture", "..//resources//shaders//vModel.glsl", 
-               "..//resources//shaders//fModel.glsl");
+    pModelData->pShader = pShader;
     
     initVA(&pModelData->va);
     vaBind(pModelData->va);
@@ -101,8 +100,8 @@ initParsedModel(ModelData* pModelData) {
 #else
 #endif
     
-    u32 dataSize = pModelData->vertexCount*sizeof(pModelData->pVertices[0]) *
-        pModelData->uvCount*sizeof(pModelData->pUV[0])* sizeof(f32);
+    u32 dataSize = pModelData->vertexCount*sizeof(pModelData->pVertices[0])
+        *pModelData->uvCount*sizeof(pModelData->pUV[0])* sizeof(f32);
     f32* pData = (f32*)malloc(dataSize);
     for (u32 iFace = 0, index = 0; iFace < pModelData->facesCount; ++iFace) {
         for (u32 iVertex = 0; iVertex < 3; ++iVertex) {
@@ -131,13 +130,13 @@ initParsedModel(ModelData* pModelData) {
 
 b32
 drawParsedModel(ModelData* pModelData, Renderer* pRenderer, Texture* pTexture) {
-    shaderBindID(pModelData->shader.id);
+    shaderBindID(pModelData->pShader->id);
     Mat4 mvp = getModelViewProj(pRenderer);
-    shaderSetMat4(&pModelData->shader, "uModelViewProjection", &mvp);
+    shaderSetMat4(pModelData->pShader, "uModelViewProjection", &mvp);
     if (pTexture) {
         textureBindID(pTexture->id, 0);
     }
-    shaderSetInt(&pModelData->shader, "texture_diffuse1", 0);
+    shaderSetInt(pModelData->pShader, "texture_diffuse1", 0);
     vaBind(pModelData->va);
     drawBuffer(0, pModelData->facesCount*3);
     vaUnbind();

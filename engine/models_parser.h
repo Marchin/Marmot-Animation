@@ -27,7 +27,7 @@ struct ModelData {
     u32 va;
     u32 vb;
     
-    Shader shader;
+    Shader* pShader;
 };
 
 struct Node {
@@ -36,25 +36,39 @@ struct Node {
     Transform transform;
 };
 
+struct Joint {
+    Mat4 mat;
+    f32* pWeights;
+    u32 weightCount;
+    
+    char* name;
+};
+
 struct ModelStructure {
     Component component;
     
     Node* pNodes;
     ModelData* pModels;
     Texture* pTextures;
+    Joint* pJoints;
+    Shader shader;
     
     u32 nodeCount;
     u32 modelCount;
     u32 textureCount;
+    u32 jointCount;
     
     Transform transform;
+    
+    void* pMemory;
+    size_t memoryIndex;
 };
 
 ENGINE_API void
 parseModel(ModelData* pModelData, char* path);
 
 ENGINE_API void
-initParsedModel(ModelData* pModelData);
+initParsedModel(ModelData* pModelData, Shader* pShader);
 
 ENGINE_API b32
 drawParsedModel(ModelData* pModelData, Renderer* pRenderer, Texture* pTexture);
